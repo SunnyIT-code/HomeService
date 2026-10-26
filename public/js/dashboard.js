@@ -1,3 +1,31 @@
+function getDashboardApi(endpoint) {
+    if (typeof window !== 'undefined' && typeof window.apiUrl === 'function') {
+        return window.apiUrl(endpoint);
+    }
+    const base = (typeof window !== 'undefined' && window.API_BASE_URL)
+        ? window.API_BASE_URL.replace(/\/+$/, '')
+        : '';
+    const clean = endpoint.startsWith('/') ? endpoint : '/' + endpoint;
+    const path = clean.startsWith('/api/') || clean === '/api' ? clean : '/api' + clean;
+    return base + path;
+}
+
+async function parseResponse(response) {
+    if (typeof window !== 'undefined' && typeof window.safeParseJson === 'function') {
+        return await window.safeParseJson(response);
+    }
+    const text = await response.text();
+    try {
+        return JSON.parse(text);
+    } catch {
+        if (text.trim().startsWith('<') || text.includes('<!DOCTYPE')) {
+            throw new Error(`Server returned HTML (${response.status} ${response.statusText}). Check backend/tunnel connection.`);
+        }
+        throw new Error('Invalid JSON received from server.');
+    }
+}
+
+
 document.addEventListener('DOMContentLoaded', () => {
 
     loadCustomerDashboard();
@@ -57,7 +85,7 @@ async function loadCustomerDashboard() {
     try {
 
         const response = await fetch(
-            '/api/bookings',
+            getDashboardApi('/api/bookings'),
             {
                 headers: {
                     'Authorization':
@@ -67,7 +95,7 @@ async function loadCustomerDashboard() {
         );
 
 
-        const data = await response.json();
+        const data = await parseResponse(response);
 
 
         if (!data.success) {
@@ -391,7 +419,7 @@ async function cancelBooking(id) {
 
         const response =
             await fetch(
-                `/api/bookings/${id}/cancel`,
+                getDashboardApi(`/api/bookings/${id}/cancel`),
                 {
                     method: 'PATCH',
 
@@ -404,7 +432,7 @@ async function cancelBooking(id) {
 
 
         const data =
-            await response.json();
+            await parseResponse(response);
 
 
         alert(

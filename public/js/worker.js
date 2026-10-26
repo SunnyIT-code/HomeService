@@ -1,6 +1,33 @@
 const WORKER_TOKEN_KEY = 'workerToken';
 const WORKER_USER_KEY = 'workerUser';
 
+function getWorkerApi(endpoint) {
+    if (typeof window !== 'undefined' && typeof window.apiUrl === 'function') {
+        return window.apiUrl(endpoint);
+    }
+    const base = (typeof window !== 'undefined' && window.API_BASE_URL)
+        ? window.API_BASE_URL.replace(/\/+$/, '')
+        : '';
+    const clean = endpoint.startsWith('/') ? endpoint : '/' + endpoint;
+    const path = clean.startsWith('/api/') || clean === '/api' ? clean : '/api' + clean;
+    return base + path;
+}
+
+async function parseResponse(response) {
+    if (typeof window !== 'undefined' && typeof window.safeParseJson === 'function') {
+        return await window.safeParseJson(response);
+    }
+    const text = await response.text();
+    try {
+        return JSON.parse(text);
+    } catch {
+        if (text.trim().startsWith('<') || text.includes('<!DOCTYPE')) {
+            throw new Error(`Server returned HTML (${response.status} ${response.statusText}). Check backend/tunnel connection.`);
+        }
+        throw new Error('Invalid JSON received from server.');
+    }
+}
+
 
 document.addEventListener('DOMContentLoaded', () => {
 
@@ -97,7 +124,7 @@ function initWorkerLogin() {
         try {
 
             const response =
-                await fetch('/api/worker/login', {
+                await fetch(getWorkerApi('/api/worker/login'), {
 
                     method: 'POST',
 
@@ -114,7 +141,7 @@ function initWorkerLogin() {
 
 
             const data =
-                await response.json();
+                await parseResponse(response);
 
 
             if (!data.success) {
@@ -323,7 +350,7 @@ async function loadWorkerDashboard() {
         try {
 
             const response =
-                await fetch('/api/worker/me', {
+                await fetch(getWorkerApi('/api/worker/me'), {
 
                     headers: {
 
@@ -345,7 +372,7 @@ async function loadWorkerDashboard() {
 
 
             const data =
-                await response.json();
+                await parseResponse(response);
 
 
             if (!data.success) {
@@ -438,7 +465,7 @@ async function loadWorkerBookings(token) {
     try {
 
         const response =
-            await fetch('/api/worker/bookings', {
+            await fetch(getWorkerApi('/api/worker/bookings'), {
 
                 headers: {
 
@@ -460,7 +487,7 @@ async function loadWorkerBookings(token) {
 
 
         const data =
-            await response.json();
+            await parseResponse(response);
 
 
         if (!data.success) {
@@ -706,7 +733,7 @@ async function updateWorkerStatus(
 
         const response =
             await fetch(
-                `/api/worker/bookings/${bookingId}/status`,
+                getWorkerApi(`/api/worker/bookings/${bookingId}/status`),
                 {
 
                     method: 'PATCH',
@@ -739,7 +766,7 @@ async function updateWorkerStatus(
 
 
         const data =
-            await response.json();
+            await parseResponse(response);
 
 
         alert(

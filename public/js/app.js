@@ -29,6 +29,18 @@ function escapeHtml(value) {
   return d.innerHTML;
 }
 
+function resolveApiUrl(url) {
+  if (typeof window !== 'undefined' && typeof window.apiUrl === 'function') {
+    return window.apiUrl(url);
+  }
+  const base = (typeof window !== 'undefined' && window.API_BASE_URL)
+    ? window.API_BASE_URL.replace(/\/+$/, '')
+    : '';
+  const clean = url.startsWith('/') ? url : '/' + url;
+  const path = clean.startsWith('/api/') || clean === '/api' ? clean : '/api' + clean;
+  return base + path;
+}
+
 async function api(url, options = {}) {
   const headers = {
     'Content-Type': 'application/json',
@@ -41,15 +53,29 @@ async function api(url, options = {}) {
     headers.Authorization = `Bearer ${token}`;
   }
 
-  const response = await fetch(url, {
+  const targetUrl = resolveApiUrl(url);
+
+  const response = await fetch(targetUrl, {
     ...options,
     headers
   });
 
-  const data = await response.json().catch(() => ({
-    success: false,
-    message: 'Invalid server response.'
-  }));
+  let data;
+  if (typeof window !== 'undefined' && typeof window.safeParseJson === 'function') {
+    try {
+      data = await window.safeParseJson(response);
+    } catch (parseErr) {
+      data = {
+        success: false,
+        message: parseErr.message || 'Invalid server response.'
+      };
+    }
+  } else {
+    data = await response.json().catch(() => ({
+      success: false,
+      message: 'Invalid server response.'
+    }));
+  }
 
   if (response.status === 401) {
     clearSession();

@@ -1,4 +1,26 @@
-const API = '/api';
+const API = {
+    toString() {
+        const base = (typeof window !== 'undefined' && window.API_BASE_URL)
+            ? window.API_BASE_URL.replace(/\/+$/, '')
+            : '';
+        return base + '/api';
+    }
+};
+
+async function parseResponse(response) {
+    if (typeof window !== 'undefined' && typeof window.safeParseJson === 'function') {
+        return await window.safeParseJson(response);
+    }
+    const text = await response.text();
+    try {
+        return JSON.parse(text);
+    } catch {
+        if (text.trim().startsWith('<') || text.includes('<!DOCTYPE')) {
+            throw new Error(`Server returned HTML (${response.status} ${response.statusText}). Check backend/tunnel connection.`);
+        }
+        throw new Error('Invalid JSON received from server.');
+    }
+}
 
 let adminToken =
     localStorage.getItem('adminToken');
@@ -191,7 +213,7 @@ if (adminSignupForm) {
 
 
                 const data =
-                    await response.json();
+                    await parseResponse(response);
 
 
 
@@ -318,7 +340,7 @@ if (adminLoginForm) {
 
 
                 const data =
-                    await response.json();
+                    await parseResponse(response);
 
 
 
@@ -644,7 +666,7 @@ async function loadStats() {
 
 
         const data =
-            await response.json();
+            await parseResponse(response);
 
 
 
@@ -825,7 +847,7 @@ if (workerForm) {
 
 
                 const data =
-                    await response.json();
+                    await parseResponse(response);
 
 
 
@@ -930,7 +952,7 @@ async function loadWorkers() {
 
 
         const data =
-            await response.json();
+            await parseResponse(response);
 
 
 
@@ -1092,7 +1114,7 @@ async function deleteWorker(id) {
 
 
         const data =
-            await response.json();
+            await parseResponse(response);
 
 
 
@@ -1179,7 +1201,7 @@ async function loadUsers() {
 
 
         const data =
-            await response.json();
+            await parseResponse(response);
 
 
 
@@ -1322,7 +1344,7 @@ async function loadBookings() {
 
 
         const data =
-            await response.json();
+            await parseResponse(response);
 
 
 
@@ -1663,7 +1685,7 @@ async function loadWorkersForBooking(
 
 
         const data =
-            await response.json();
+            await parseResponse(response);
 
 
 
@@ -1763,7 +1785,7 @@ async function changeBookingStatus(
 
 
         const data =
-            await response.json();
+            await parseResponse(response);
 
 
 
@@ -1859,7 +1881,7 @@ async function assignWorker(
 
 
         const data =
-            await response.json();
+            await parseResponse(response);
 
 
 
