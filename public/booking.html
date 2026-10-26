@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Service | Your Solution</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<header class="site-header">
+    <a class="logo" href="index.html">Your<span>Solution</span></a>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="dashboard.html">Dashboard</a>
+    </nav>
+</header>
+
+<main class="auth-page">
+
+    <section class="auth-card wide">
+
+        <span class="eyebrow">Schedule a service</span>
+
+        <h1>Book your service</h1>
+
+        <p class="muted">
+            Enter your details and choose your preferred date and time.
+        </p>
+
+        <form id="bookingForm">
+
+            <label>
+                Service
+
+                <select
+                    id="serviceName"
+                    name="serviceName"
+                    required
+                >
+                    <option value="">Select a service</option>
+
+                    <option value="Home Cleaning">
+                        Home Cleaning
+                    </option>
+
+                    <option value="Plumbing">
+                        Plumbing
+                    </option>
+
+                    <option value="AC Repair">
+                        AC Repair
+                    </option>
+
+                    <option value="Salon at Home">
+                        Salon at Home
+                    </option>
+
+                    <option value="Pest Control">
+                        Pest Control
+                    </option>
+
+                    <option value="Car Maintenance">
+                        Car Maintenance
+                    </option>
+                </select>
+
+            </label>
+
+            <label>
+                Phone Number
+
+                <input
+                    id="phone"
+                    name="phone"
+                    type="tel"
+                    required
+                    placeholder="10 digit mobile number"
+                >
+            </label>
+
+            <label>
+                Address
+
+                <textarea
+                    id="address"
+                    name="address"
+                    required
+                    rows="4"
+                    placeholder="Complete service address"
+                ></textarea>
+            </label>
+
+            <label>
+                Preferred Date & Time
+
+                <input
+                    id="date"
+                    name="date"
+                    type="datetime-local"
+                    required
+                >
+            </label>
+
+            <button
+                class="btn full"
+                type="submit"
+            >
+                Confirm Booking
+            </button>
+
+            <p
+                id="formMsg"
+                class="form-msg"
+            ></p>
+
+        </form>
+
+    </section>
+
+</main>
+
+<script src="js/app.js"></script>
+
+</body>
+</html>

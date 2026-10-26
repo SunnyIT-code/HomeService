@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Worker | Your Solution</title>
+
+    <link
+        rel="stylesheet"
+        href="css/style.css"
+    >
+
+</head>
+
+
+<body>
+
+
+<header class="site-header">
+
+    <div class="container nav-wrap">
+
+        <a
+            href="index.html"
+            class="logo"
+        >
+            Your Solution
+        </a>
+
+
+        <button
+            id="menuToggle"
+            class="menu-toggle"
+            type="button"
+        >
+            ☰
+        </button>
+
+
+        <nav id="mainNav">
+
+            <a href="index.html">
+                Home
+            </a>
+
+            <a href="worker.html">
+                Worker
+            </a>
+
+            <button
+                id="workerLogout"
+                class="nav-btn"
+                type="button"
+            >
+                Logout
+            </button>
+
+        </nav>
+
+    </div>
+
+</header>
+
+
+
+<!-- =========================
+     WORKER LOGIN
+========================= -->
+
+<main
+    id="workerLoginSection"
+    class="auth-page"
+>
+
+    <div class="auth-card">
+
+        <p class="eyebrow">
+            Worker Portal
+        </p>
+
+        <h1>
+            Worker Login
+        </h1>
+
+        <p>
+            Login to view your assigned service bookings.
+        </p>
+
+
+        <form id="workerLoginForm">
+
+
+            <label>
+                Email
+
+                <input
+                    id="workerEmail"
+                    name="email"
+                    type="email"
+                    placeholder="worker@example.com"
+                    required
+                >
+
+            </label>
+
+
+            <label>
+                Password
+
+                <input
+                    id="workerPassword"
+                    name="password"
+                    type="password"
+                    placeholder="Enter password"
+                    required
+                >
+
+            </label>
+
+
+            <button
+                class="primary-btn"
+                type="submit"
+            >
+                Login as Worker
+            </button>
+
+
+            <p
+                id="workerLoginMessage"
+                class="form-msg"
+            ></p>
+
+
+        </form>
+
+    </div>
+
+</main>
+
+
+
+<!-- =========================
+     WORKER DASHBOARD
+========================= -->
+
+<main
+    id="workerDashboard"
+    class="dashboard-page"
+    style="display: none;"
+>
+
+    <div class="container">
+
+
+        <section class="dashboard-header">
+
+            <div>
+
+                <p class="eyebrow">
+                    Worker Dashboard
+                </p>
+
+                <h1 id="workerWelcome">
+                    Welcome
+                </h1>
+
+                <p id="workerService">
+                    Manage your assigned service bookings.
+                </p>
+
+            </div>
+
+        </section>
+
+
+
+        <section class="dashboard-grid">
+
+
+            <div class="dashboard-stat">
+
+                <h3>
+                    Assigned Bookings
+                </h3>
+
+                <p id="workerBookingCount">
+                    0
+                </p>
+
+            </div>
+
+
+            <div class="dashboard-stat">
+
+                <h3>
+                    On the Way
+                </h3>
+
+                <p id="onWayCount">
+                    0
+                </p>
+
+            </div>
+
+
+            <div class="dashboard-stat">
+
+                <h3>
+                    Completed
+                </h3>
+
+                <p id="workerCompletedCount">
+                    0
+                </p>
+
+            </div>
+
+
+        </section>
+
+
+
+        <section class="dashboard-section">
+
+
+            <div class="section-heading">
+
+                <div>
+
+                    <p class="eyebrow">
+                        Work
+                    </p>
+
+                    <h2>
+                        Assigned Bookings
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+            <div
+                id="workerBookingList"
+                class="booking-list"
+            >
+
+                <div class="empty">
+                    Loading assigned bookings...
+                </div>
+
+            </div>
+
+
+        </section>
+
+
+    </div>
+
+</main>
+
+
+
+<script src="js/worker.js"></script>
+
+</body>
+
+</html>
