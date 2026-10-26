@@ -1,0 +1,21 @@
+{
+  "name": "your-solution",
+  "version": "2.0.0",
+  "description": "Full-stack on-demand doorstep home services platform",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "dotenv": "^16.4.7",
+    "express": "^4.22.3",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^7.8.12"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "type": "commonjs"
+}
